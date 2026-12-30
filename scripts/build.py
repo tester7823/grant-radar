@@ -107,6 +107,7 @@ def head(title, desc, path, extra=""):
            f'{e(config.ADSENSE_CLIENT)}" crossorigin="anonymous"></script>') if config.ADSENSE_CLIENT else ""
     return f"""<!doctype html><html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, follow">
 <title>{e(title)}</title><meta name="description" content="{e(desc)}">
 <link rel="canonical" href="{e(canonical)}">
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}">
@@ -229,7 +230,7 @@ def build_feeds(items, archive):
     (OUT / "sitemap.xml").write_text(
         f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{sm}</urlset>',
         encoding="utf-8")
-    (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {config.SITE_URL}/sitemap.xml\n", encoding="utf-8")
+    (OUT / "robots.txt").write_text("User-agent: *\nAllow: /\n", encoding="utf-8")  # 검색 색인 제외: 사이트맵 안내 안 함
     recent = sorted(items, key=lambda x: x.get("first_seen", ""), reverse=True)[:50]
     entries = "".join(
         f'<item><title>{e(x["title"])}</title><link>{config.SITE_URL}/p/{e(x["id"])}.html</link>'
